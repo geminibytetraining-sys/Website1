@@ -1,0 +1,435 @@
+/* Base Setup */
+:root {
+    --cursor-size: 8px;
+    --cursor-outline-size: 32px;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+    /* Offset for fixed top nav */
+}
+
+body {
+    background-color: #0a0a0c;
+    /* Hide default cursor only if not on mobile/touch devices */
+    cursor: none;
+}
+
+::selection {
+    background-color: #ccff00;
+    color: #0a0a0c;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0a0c;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ccff00;
+}
+
+
+/* --- Background Grid Animation --- */
+.animated-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200vw;
+    height: 200vh;
+    z-index: 0;
+    pointer-events: none;
+    /* Fade out at edges using mask */
+    -webkit-mask-image: radial-gradient(ellipse 60% 60% at 25% 50%, black 10%, transparent 100%);
+    mask-image: radial-gradient(ellipse 60% 60% at 25% 50%, black 10%, transparent 100%);
+    /* Slowly slide background */
+    animation: slideGrid 60s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes slideGrid {
+    0% {
+        transform: translate(-10%, -10%);
+    }
+
+    100% {
+        transform: translate(-30%, -30%);
+    }
+}
+
+
+/* Custom Glowing Cursor */
+.cursor-dot,
+.cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 9999;
+    pointer-events: none;
+    transition: width 0.2s, height 0.2s, opacity 0.2s;
+}
+
+.cursor-dot {
+    width: var(--cursor-size);
+    height: var(--cursor-size);
+    background-color: #ccff00;
+    box-shadow: 0 0 10px #ccff00, 0 0 20px #ccff00;
+}
+
+.cursor-outline {
+    width: var(--cursor-outline-size);
+    height: var(--cursor-outline-size);
+    background-color: rgba(204, 255, 0, 0.05);
+    /* Slight tint interior */
+    border: 1px solid rgba(204, 255, 0, 0.5);
+    /* Outer glowing ring */
+    box-shadow: 0 0 15px rgba(204, 255, 0, 0.2);
+}
+
+/* Apply regular interactions for touch devices */
+@media (max-width: 768px) {
+    body {
+        cursor: auto;
+    }
+
+    .cursor-dot,
+    .cursor-outline {
+        display: none;
+    }
+}
+
+
+/* Reusable Glassmorphism Button */
+.btn-glass {
+    position: relative;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    outline: none;
+}
+
+.btn-glass:hover {
+    border-color: rgba(204, 255, 0, 0.8);
+    background: rgba(204, 255, 0, 0.05);
+    box-shadow: 0 0 20px rgba(204, 255, 0, 0.3), inset 0 0 10px rgba(204, 255, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+
+/* --- New CTAs --- */
+
+/* 1. Enter Realm (Solid Neon) */
+.btn-solid-neon {
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(204, 255, 0, 0.3);
+}
+
+.btn-solid-neon:hover {
+    box-shadow: 0 0 30px rgba(204, 255, 0, 0.6), inset 0 0 15px rgba(255, 255, 255, 0.5);
+    transform: scale(1.02) translateY(-2px);
+    background-color: #d4ff33;
+    /* slightly brighter on hover */
+}
+
+/* 2. Ghost Button with Border-Draw */
+.btn-ghost-draw {
+    position: relative;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    /* Base subtle border */
+    transition: color 0.3s ease, background 0.3s ease;
+}
+
+/* Four invisible pseudo-elements for the drawn border effect */
+.btn-ghost-draw::before,
+.btn-ghost-draw::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    /* Invisible initially */
+    background: transparent;
+    border: 2px solid transparent;
+    box-shadow: 0 0 10px transparent;
+    transition: width 0.2s ease, height 0.2s ease, border-color 0s 0.4s;
+    /* Delay border color out */
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.btn-ghost-draw::before {
+    top: -1px;
+    left: -1px;
+}
+
+.btn-ghost-draw::after {
+    bottom: -1px;
+    right: -1px;
+}
+
+.btn-ghost-draw:hover::before,
+.btn-ghost-draw:hover::after {
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    border-color: #ccff00;
+    box-shadow: 0 0 10px rgba(204, 255, 0, 0.5);
+    transition: width 0.2s ease, height 0.2s ease 0.2s;
+    /* Draw horizontally, then vertically */
+}
+
+.btn-ghost-draw:hover::before {
+    border-bottom-color: transparent;
+    border-right-color: transparent;
+}
+
+.btn-ghost-draw:hover::after {
+    border-top-color: transparent;
+    border-left-color: transparent;
+}
+
+.btn-ghost-draw:hover {
+    background: rgba(204, 255, 0, 0.05);
+    /* Slight tint inside */
+}
+
+
+/* --- Kinetic Typography Gradient --- */
+.kinetic-gradient {
+    background-image: linear-gradient(135deg,
+            #ffffff 0%,
+            #ffffff 30%,
+            #ccff00 50%,
+            #ffffff 70%,
+            #ffffff 100%);
+    background-size: 300% 300%;
+    /* Keep initial position */
+    background-position: 0% 50%;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    transition: background-position 0.1s ease-out;
+    /* Smooth follow delay */
+}
+
+
+/* Nav Links underline effect */
+.nav-link {
+    position: relative;
+    color: rgba(255, 255, 255, 0.7);
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: white;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: #ccff00;
+    transition: width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 0 8px #ccff00;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+
+/* Text Glow Util */
+.text-shadow-glow {
+    text-shadow: 0 0 20px rgba(204, 255, 0, 0.4);
+}
+
+/* --- Bento Grid Features --- */
+
+.bento-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 12px;
+    /* Base subtle border, overridden by beam if JS is active */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+    /* Vanilla-Tilt preserves 3D */
+    transform-style: preserve-3d;
+}
+
+/* Internal elements pop out during tilt */
+.bento-card>* {
+    transform: translateZ(30px);
+}
+
+/* Border Beam Effect */
+.bento-card-beam::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    /* The width of the border */
+    /* An invisible base layer, revealing a strong #ccff00 glow exactly where the mouse is */
+    background: radial-gradient(400px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+            rgba(204, 255, 0, 0.8),
+            transparent 40%);
+    /* Mask out the inside so only the 1px padding (border) shows the gradient */
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 10;
+    transition: background 0.1s;
+}
+
+/* Vertical News Marquee */
+.marquee-vertical {
+    animation: scrollVertical 20s linear infinite;
+}
+
+.marquee-vertical:hover {
+    animation-play-state: paused;
+}
+
+@keyframes scrollVertical {
+    0% {
+        transform: translateY(100%);
+    }
+
+    100% {
+        transform: translateY(-100%);
+    }
+}
+
+.news-item {
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.news-item:hover {
+    background: rgba(204, 255, 0, 0.05);
+    border-color: rgba(204, 255, 0, 0.3);
+}
+
+/* --- Cart Drawer Utilities --- */
+
+/* Class to translate the cart into view */
+.cart-open {
+    transform: translateX(0) !important;
+}
+
+/* Class to fade in the background blur overlay */
+.cart-overlay-active {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* Prevent body scrolling when cart is open */
+.body-no-scroll {
+    overflow: hidden !important;
+}
+
+/* --- Global Polish --- */
+
+/* Cinematic Film Grain Overlay */
+.film-grain {
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200vw;
+    height: 200vh;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    animation: grainAnimation 8s steps(10) infinite;
+}
+
+@keyframes grainAnimation {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    10% {
+        transform: translate(-5%, -10%);
+    }
+
+    20% {
+        transform: translate(-15%, 5%);
+    }
+
+    30% {
+        transform: translate(7%, -25%);
+    }
+
+    40% {
+        transform: translate(-5%, 25%);
+    }
+
+    50% {
+        transform: translate(-15%, 10%);
+    }
+
+    60% {
+        transform: translate(15%, 0%);
+    }
+
+    70% {
+        transform: translate(0%, 15%);
+    }
+
+    80% {
+        transform: translate(3%, 35%);
+    }
+
+    90% {
+        transform: translate(-10%, 10%);
+    }
+}
+
+/* --- Scroll Reveal Animations --- */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+    will-change: opacity, transform;
+}
+
+.scroll-reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Mobile HUD Navigation Active State */
+.hud-active {
+    color: #ccff00;
+    text-shadow: 0 0 10px rgba(204, 255, 0, 0.5);
+}
+
+.hud-active svg {
+    filter: drop-shadow(0 0 5px rgba(204, 255, 0, 0.5));
+}
